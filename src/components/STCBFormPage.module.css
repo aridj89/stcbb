@@ -1,0 +1,427 @@
+/* Container principal */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #000000, #1a0000, #000000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background animé */
+.background {
+  position: absolute;
+  inset: 0;
+}
+
+.floatingCircle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff0000, transparent);
+  opacity: 0.1;
+  animation: floatRandom 15s infinite ease-in-out;
+}
+
+/* Welcome Popup */
+.welcomeOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+.welcomeContent {
+  text-align: center;
+  animation: welcomeBig 1.5s ease-out;
+  padding: 3rem;
+}
+
+.welcomeIcon {
+  margin-bottom: 2rem;
+}
+
+.sparkleIcon {
+  display: inline-block;
+  color: #ff0000;
+  animation: spin 1s linear infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.7));
+}
+
+.welcomeName {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #ff0000;
+  margin-bottom: 1.5rem;
+  animation: bounce 1s infinite;
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.welcomeMessage {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.gradientText {
+  background: linear-gradient(to right, #ff0000, #8b0000, #ff0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.starsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.star {
+  color: #ff0000;
+  animation: bounce 1s infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+/* Form Wrapper */
+.formWrapper {
+  max-width: 48rem;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.mainTitle {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ff0000;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.typingText {
+  display: inline-block;
+  animation: typing 0.1s;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+  color: #ff0000;
+}
+
+.subtitle {
+  font-size: 1.875rem;
+  color: #ff6b6b;
+  margin-bottom: 1rem;
+}
+
+.teamName {
+  font-weight: bold;
+  color: #ff0000;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.sparkleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  animation: slideDown 1s ease-out;
+}
+
+.sparkle {
+  color: #ff0000;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.instruction {
+  font-size: 1.25rem;
+  color: #d1d5db;
+}
+
+/* Form Card */
+.formCard {
+  background-color: rgba(20, 0, 0, 0.8);
+  backdrop-filter: blur(24px);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  box-shadow: 0 25px 50px -12px rgba(255, 0, 0, 0.5);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  animation: scaleIn 1s ease-out;
+}
+
+/* Field Wrapper */
+.fieldWrapper {
+  margin-bottom: 2rem;
+  animation: slideRight 0.8s ease-out;
+}
+
+.slideLeft {
+  animation: slideLeft 0.8s ease-out;
+}
+
+/* Label */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+}
+
+.iconBox {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+}
+
+.blueIcon {
+  background-color: rgba(255, 0, 0, 0.2);
+  color: #ff4444;
+}
+
+.purpleIcon {
+  background-color: rgba(139, 0, 0, 0.2);
+  color: #ff6666;
+}
+
+.greenIcon {
+  background-color: rgba(255, 0, 0, 0.15);
+  color: #ff5555;
+}
+
+.tealIcon {
+  background-color: rgba(139, 0, 0, 0.15);
+  color: #ff7777;
+}
+
+.orangeIcon {
+  background-color: rgba(255, 0, 0, 0.25);
+  color: #ff3333;
+}
+
+.required {
+  color: #ff0000;
+  font-size: 1.875rem;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  padding: 1.25rem 2rem;
+  border-radius: 1rem;
+  background-color: rgba(20, 0, 0, 0.6);
+  color: white;
+  font-size: 1.25rem;
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  outline: none;
+  transition: all 0.3s;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus {
+  border-color: #ff0000;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Submit Button */
+.submitBtn {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(to right, #ff0000, #8b0000, #ff0000);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 25px 50px -12px rgba(255, 0, 0, 0.5);
+  overflow: hidden;
+  transition: all 0.3s;
+  animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.submitBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+}
+
+.btnContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btnIcon {
+  transition: transform 0.5s;
+}
+
+.submitBtn:hover .btnIcon {
+  transform: rotate(180deg);
+}
+
+.btnHoverEffect {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #8b0000, #ff0000, #8b0000);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.submitBtn:hover .btnHoverEffect {
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes welcomeBig {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes typing {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes floatRandom {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -50px) rotate(90deg);
+  }
+  50% {
+    transform: translate(-50px, 50px) rotate(180deg);
+  }
+  75% {
+    transform: translate(50px, 50px) rotate(270deg);
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Animation classes */
+.slideDown {
+  animation: slideDown 1s ease-out;
+}

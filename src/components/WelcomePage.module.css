@@ -1,0 +1,552 @@
+/* Container */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #000000, #1a0000, #000000);
+  position: relative;
+  overflow-x: hidden;
+  padding: 2rem;
+}
+
+/* Animated Background */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.floatingCircle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff0000, transparent);
+  opacity: 0.1;
+  animation: floatRandom 15s infinite ease-in-out;
+}
+
+/* Content Layout */
+.content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Left Side */
+.leftSide {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  animation: slideInLeft 1s ease-out;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  animation: fadeInDown 1s ease-out;
+}
+
+.sparkleIcon {
+  color: #ff0000;
+  animation: pulse 2s infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.mainTitle {
+  font-size: 5rem;
+  font-weight: 900;
+  background: linear-gradient(to bottom, #ff0000, #8b0000, #ff0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+}
+
+.subtitle {
+  font-size: 2rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 1s ease-out 0.2s backwards;
+  text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.description {
+  font-size: 1.25rem;
+  color: #e5e7eb;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  animation: fadeInDown 1s ease-out 0.4s backwards;
+}
+
+/* Teams Section */
+.teamsSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+  margin-bottom: 3rem;
+  animation: fadeIn 1s ease-out 0.6s backwards;
+}
+
+.teamsCircle {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+.teamBalloon {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 3px solid;
+  border-radius: 50%;
+  padding: 1.2rem;
+  text-align: center;
+  transition: all 0.3s;
+  animation: balloonFloat 1s ease-out var(--delay) backwards;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  left: 50%;
+  transform: 
+    translate(-50%, -50%) 
+    rotate(var(--angle)) 
+    translateY(-220px) 
+    rotate(calc(-1 * var(--angle)));
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.teamBalloon:hover {
+  transform: 
+    translate(-50%, -50%) 
+    rotate(var(--angle)) 
+    translateY(-240px) 
+    rotate(calc(-1 * var(--angle))) 
+    scale(1.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.teamBalloonClicked {
+  animation: spinAndGrow 0.6s ease-out forwards !important;
+  transition: none !important;
+}
+
+.teamIcon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  border: 2px solid;
+  transition: transform 0.3s;
+  overflow: hidden;
+}
+
+.teamBalloon:hover .teamIcon {
+  transform: scale(1.1);
+}
+
+.logoPlaceholder {
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.teamName {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: white;
+  line-height: 1.2;
+}
+
+.teamDescription {
+  display: none;
+}
+
+/* CTA Button */
+.ctaButton {
+  position: relative;
+  background: linear-gradient(to right, #ff0000, #8b0000, #ff0000);
+  color: white;
+  padding: 1.5rem 3rem;
+  border-radius: 2rem;
+  font-size: 1.75rem;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s;
+  margin: 0 auto;
+  display: block;
+  box-shadow: 0 25px 50px -12px rgba(255, 0, 0, 0.5);
+  animation: fadeIn 1s ease-out 0.8s backwards;
+}
+
+.ctaButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 60px rgba(255, 0, 0, 0.8);
+}
+
+.btnContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btnIcon {
+  transition: transform 0.5s;
+}
+
+.ctaButton:hover .btnIcon {
+  transform: translateX(10px);
+}
+
+.btnHoverEffect {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #8b0000, #ff0000, #8b0000);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ctaButton:hover .btnHoverEffect {
+  opacity: 1;
+}
+
+/* Right Side - Welcome Frame */
+.rightSide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideInRight 1s ease-out;
+}
+
+.welcomeFrame {
+  background: rgba(20, 0, 0, 0.8);
+  backdrop-filter: blur(24px);
+  border: 4px solid rgba(255, 0, 0, 0.3);
+  border-radius: 3rem;
+  padding: 3.5rem 3rem;
+  box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3);
+  position: sticky;
+  top: 2rem;
+  animation: frameGlow 3s ease-in-out infinite;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.frameContent {
+  text-align: center;
+}
+
+.frameSparke {
+  color: #ff0000;
+  margin-bottom: 2rem;
+  animation: spin 4s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+}
+
+.frameTitle {
+  font-size: 2rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.frameClubName {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff0000, #8b0000, #ff0000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.frameFullName {
+  font-size: 1rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.frameStars {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.frameStar {
+  color: #ff0000;
+  animation: twinkle 1.5s infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+}
+
+.frameStar:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.frameStar:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.frameDescription {
+  font-size: 1rem;
+  color: #e5e7eb;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.frameMission {
+  font-size: 1.1rem;
+  color: #ff0000;
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  margin-top: 1rem;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.frameSubtitle {
+  font-size: 1.25rem;
+  color: #e5e7eb;
+  font-style: italic;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.frameList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.frameList li {
+  color: #e5e7eb;
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  padding-left: 0.5rem;
+}
+
+/* Team Detail Styles */
+.teamColorBar {
+  height: 6px;
+  width: 100%;
+  border-radius: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.frameTeamTitle {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.frameTeamDescription {
+  font-size: 1.1rem;
+  color: #e5e7eb;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.frameTeamTools {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.frameTeamTools p {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  margin: 0;
+  flex: 1;
+}
+
+.backButton {
+  background: transparent;
+  border: 2px solid;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes floatRandom {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -50px) rotate(90deg);
+  }
+  50% {
+    transform: translate(-50px, 50px) rotate(180deg);
+  }
+  75% {
+    transform: translate(50px, 50px) rotate(270deg);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes balloonFloat {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes frameGlow {
+  0%, 100% {
+    box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3), 0 0 40px rgba(255, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3), 0 0 60px rgba(255, 0, 0, 0.6);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  
+  .rightSide {
+    margin-top: 3rem;
+  }
+  
+  .teamsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .mainTitle {
+    font-size: 3rem;
+  }
+  
+  .teamsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .frameClubName {
+    font-size: 3rem;
+  }
+}
