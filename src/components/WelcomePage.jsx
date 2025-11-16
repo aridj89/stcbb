@@ -49,7 +49,7 @@ export default function WelcomePage({ onNavigate }) {
     { 
       name: 'Care Unit', 
       icon: Users, 
-      color: '#d6dd50ff', 
+      color: '#ec40c1ff', 
       logo: 'care-logo.png',
       description: 'For those who want to make a real impact in society. Members organize charity work, volunteering campaigns, and awareness events.',
       tools: 'Focus: Social impact, teamwork, and community development.'

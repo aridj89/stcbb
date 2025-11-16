@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Users, Mail, Phone, Sparkles, Star, GraduationCap, Calendar } from 'lucide-react';
 import styles from './STCBFormPage.module.css';
+import ExtraPage from './extra';
 
 export default function STCBFormPage() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', age: '', major: '' });
   const [showWelcome, setShowWelcome] = useState(false);
+  const [showExtraPage, setShowExtraPage] = useState(false);
   const [nameTyping, setNameTyping] = useState('');
   const [selectedTeam] = useState('STCB team');
 
@@ -18,8 +20,6 @@ export default function STCBFormPage() {
           i++;
         } else {
           clearInterval(interval);
-          setShowWelcome(true);
-          setTimeout(() => setShowWelcome(false), 4000);
         }
       }, 100);
       return () => clearInterval(interval);
@@ -30,10 +30,20 @@ export default function STCBFormPage() {
     if (formData.name && formData.email && formData.phone && formData.age && formData.major) {
       // Show welcome animation first
       setShowWelcome(true);
+      // After 4 seconds, go to extra page
+      setTimeout(() => {
+        setShowWelcome(false);
+        setShowExtraPage(true);
+      }, 4000);
     } else {
       alert('⚠️ Please fill in all fields!');
     }
   };
+
+  // If showExtraPage is true, show ExtraPage
+  if (showExtraPage) {
+    return <ExtraPage userName={formData.name} />;
+  }
 
   return (
     <div className={styles.container}>
@@ -198,7 +208,7 @@ export default function STCBFormPage() {
             style={{animationDelay: '1.6s'}}
           >
             <span className={styles.btnContent}>
-              go to extra page
+              Continue to Unit Selection
               <Sparkles className={styles.btnIcon} size={28} />
             </span>
             <div className={styles.btnHoverEffect}></div>
