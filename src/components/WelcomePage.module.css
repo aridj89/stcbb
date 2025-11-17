@@ -522,31 +522,352 @@
   }
 }
 
-/* Responsive */
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+/* Tablet (1200px and below) */
 @media (max-width: 1200px) {
+  .container {
+    padding: 1.5rem;
+  }
+
   .content {
     grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .leftSide {
+    gap: 2rem;
   }
   
   .rightSide {
-    margin-top: 3rem;
+    margin-top: 2rem;
+  }
+
+  .welcomeFrame {
+    position: static;
+    max-height: none;
   }
   
-  .teamsGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .mainTitle {
+    font-size: 4rem;
+  }
+
+  .subtitle {
+    font-size: 1.75rem;
+  }
+
+  .teamsCircle {
+    width: 450px;
+    height: 450px;
+  }
+
+  .teamBalloon {
+    width: 120px;
+    height: 120px;
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-190px) 
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  .teamBalloon:hover {
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-205px) 
+      rotate(calc(-1 * var(--angle))) 
+      scale(1.15);
+  }
+
+  .teamIcon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .teamName {
+    font-size: 0.75rem;
+  }
+
+  .ctaButton {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.5rem;
+  }
+
+  .frameClubName {
+    font-size: 2.5rem;
+  }
+
+  .frameTeamTitle {
+    font-size: 2rem;
   }
 }
 
+/* Mobile Large (768px and below) */
 @media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .content {
+    gap: 2rem;
+  }
+
+  .leftSide {
+    gap: 1.5rem;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  .titleWrapper {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .sparkleIcon {
+    width: 32px;
+    height: 32px;
+  }
+  
   .mainTitle {
-    font-size: 3rem;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
   }
-  
-  .teamsGrid {
-    grid-template-columns: 1fr;
+
+  .subtitle {
+    font-size: 1.25rem;
   }
-  
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .teamsSection {
+    min-height: 400px;
+    margin-bottom: 2rem;
+  }
+
+  .teamsCircle {
+    width: 350px;
+    height: 350px;
+  }
+
+  .teamBalloon {
+    width: 95px;
+    height: 95px;
+    padding: 0.8rem;
+    border: 2px solid;
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-145px) 
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  .teamBalloon:hover {
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-155px) 
+      rotate(calc(-1 * var(--angle))) 
+      scale(1.1);
+  }
+
+  .teamIcon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 0.3rem;
+  }
+
+  .teamName {
+    font-size: 0.6rem;
+  }
+
+  .ctaButton {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .btnContent {
+    gap: 0.5rem;
+  }
+
+  .welcomeFrame {
+    padding: 2rem 1.5rem;
+    border-radius: 2rem;
+    border: 3px solid rgba(255, 0, 0, 0.3);
+  }
+
+  .frameTitle {
+    font-size: 1.5rem;
+  }
+
   .frameClubName {
-    font-size: 3rem;
+    font-size: 2rem;
+  }
+
+  .frameFullName {
+    font-size: 0.85rem;
+  }
+
+  .frameDescription {
+    font-size: 0.9rem;
+    text-align: left;
+  }
+
+  .frameList li {
+    font-size: 0.9rem;
+  }
+
+  .frameMission {
+    font-size: 1rem;
+  }
+
+  .frameSubtitle {
+    font-size: 1rem;
+  }
+
+  .frameTeamTitle {
+    font-size: 1.75rem;
+  }
+
+  .frameTeamDescription {
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .frameTeamTools {
+    padding: 0.75rem;
+  }
+
+  .frameTeamTools p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Small (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0.75rem;
+  }
+
+  .mainTitle {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .teamsSection {
+    min-height: 320px;
+  }
+
+  .teamsCircle {
+    width: 280px;
+    height: 280px;
+  }
+
+  .teamBalloon {
+    width: 75px;
+    height: 75px;
+    padding: 0.5rem;
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-115px) 
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  .teamBalloon:hover {
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-120px) 
+      rotate(calc(-1 * var(--angle))) 
+      scale(1.05);
+  }
+
+  .teamIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .teamName {
+    font-size: 0.5rem;
+  }
+
+  .ctaButton {
+    padding: 0.875rem 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .welcomeFrame {
+    padding: 1.5rem 1rem;
+  }
+
+  .frameTitle {
+    font-size: 1.25rem;
+  }
+
+  .frameClubName {
+    font-size: 1.75rem;
+  }
+
+  .frameDescription {
+    font-size: 0.85rem;
+  }
+
+  .frameTeamTitle {
+    font-size: 1.5rem;
+  }
+}
+
+/* Extra Small Mobile (360px and below) */
+@media (max-width: 360px) {
+  .mainTitle {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .teamsCircle {
+    width: 240px;
+    height: 240px;
+  }
+
+  .teamBalloon {
+    width: 65px;
+    height: 65px;
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-95px) 
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  .teamIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .teamName {
+    font-size: 0.45rem;
+  }
+
+  .ctaButton {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .frameClubName {
+    font-size: 1.5rem;
   }
 }

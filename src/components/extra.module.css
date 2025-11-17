@@ -334,5 +334,425 @@
   50% {
     opacity: 0.5;
   }
-  
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+/* Tablet (1024px and below) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .teamsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .teamCard {
+    padding: 2rem 1.25rem;
+  }
+
+  .teamTitle {
+    font-size: 1.5rem;
+  }
+
+  .teamDesc {
+    font-size: 0.9rem;
+  }
+
+  .mainTitle {
+    font-size: 3.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+
+  .instruction {
+    font-size: 1.125rem;
+  }
+
+  .questionCard {
+    padding: 2rem;
+  }
+
+  .questionTeamName {
+    font-size: 1.5rem;
+  }
+
+  .questionText {
+    font-size: 1.125rem;
+  }
+
+  .textarea {
+    font-size: 1.125rem;
+    padding: 1.125rem 1.5rem;
+  }
+
+  .submitBtn {
+    font-size: 1.375rem;
+    padding: 1.375rem;
+  }
+}
+
+/* Mobile Large (768px and below) */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .teamsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .teamCard {
+    padding: 1.5rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .teamCard:hover {
+    transform: translateY(-5px);
+  }
+
+  .teamTitle {
+    font-size: 1.25rem;
+  }
+
+  .teamDesc {
+    font-size: 0.85rem;
+  }
+
+  .formWrapper {
+    max-width: 100%;
+  }
+
+  .header {
+    margin-bottom: 2.5rem;
+  }
+
+  .mainTitle {
+    font-size: 2.75rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+  }
+
+  .sparkleRow {
+    gap: 0.5rem;
+  }
+
+  .sparkle {
+    width: 20px;
+    height: 20px;
+  }
+
+  .instruction {
+    font-size: 1rem;
+  }
+
+  .questionsWrapper {
+    max-width: 100%;
+  }
+
+  .questionCard {
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .questionHeader {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .iconBox {
+    padding: 0.625rem;
+  }
+
+  .iconBox svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .questionTeamName {
+    font-size: 1.375rem;
+  }
+
+  .questionText {
+    font-size: 1.05rem;
+  }
+
+  .textarea {
+    font-size: 1rem;
+    padding: 1rem 1.25rem;
+    min-height: 100px;
+  }
+
+  .textarea:focus {
+    transform: scale(1.01);
+  }
+
+  .backBtn {
+    padding: 0.875rem 1.5rem;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .submitBtn {
+    font-size: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .btnContent {
+    gap: 0.5rem;
+  }
+}
+
+/* Mobile Medium (480px and below) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0.75rem;
+  }
+
+  .teamsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .teamCard {
+    padding: 1.25rem 1rem;
+  }
+
+  .teamIcon img {
+    width: 80%;
+    height: 80%;
+  }
+
+  .teamTitle {
+    font-size: 1.125rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .teamDesc {
+    font-size: 0.8rem;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .mainTitle {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+  }
+
+  .sparkle {
+    width: 18px;
+    height: 18px;
+  }
+
+  .instruction {
+    font-size: 0.95rem;
+  }
+
+  .questionCard {
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .questionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .iconBox {
+    padding: 0.5rem;
+  }
+
+  .iconBox svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .questionTeamName {
+    font-size: 1.25rem;
+  }
+
+  .questionText {
+    font-size: 0.95rem;
+  }
+
+  .textarea {
+    font-size: 0.95rem;
+    padding: 0.875rem 1rem;
+    min-height: 90px;
+    border-radius: 0.75rem;
+  }
+
+  .backBtn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    border-radius: 0.875rem;
+  }
+
+  .submitBtn {
+    font-size: 1.125rem;
+    padding: 1.125rem;
+    border-radius: 0.875rem;
+  }
+
+  .btnIcon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Mobile Small (360px and below) */
+@media (max-width: 360px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .teamsGrid {
+    gap: 0.875rem;
+  }
+
+  .teamCard {
+    padding: 1rem 0.875rem;
+  }
+
+  .teamTitle {
+    font-size: 1rem;
+  }
+
+  .teamDesc {
+    font-size: 0.75rem;
+  }
+
+  .mainTitle {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .instruction {
+    font-size: 0.875rem;
+  }
+
+  .questionCard {
+    padding: 1.25rem;
+  }
+
+  .questionTeamName {
+    font-size: 1.125rem;
+  }
+
+  .questionText {
+    font-size: 0.875rem;
+  }
+
+  .textarea {
+    font-size: 0.875rem;
+    padding: 0.75rem 0.875rem;
+    min-height: 80px;
+  }
+
+  .backBtn {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .submitBtn {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}
+
+/* Success Popup Responsive */
+@media (max-width: 768px) {
+  .successPopup {
+    padding: 3rem 2rem !important;
+    max-width: 90% !important;
+  }
+
+  .successPopup h2 {
+    font-size: 2.5rem !important;
+  }
+
+  .successPopup > div:nth-child(3) {
+    font-size: 1.5rem !important;
+  }
+
+  .successPopup > div:nth-child(3) p:last-child {
+    font-size: 1.375rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .successPopup {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .successPopup > div:first-child svg {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .successPopup h2 {
+    font-size: 2rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .successPopup > div:nth-child(3) {
+    font-size: 1.25rem !important;
+  }
+
+  .successPopup > div:nth-child(3) p:last-child {
+    font-size: 1.125rem !important;
+  }
+
+  .successPopup > div:last-child {
+    gap: 0.75rem !important;
+  }
+
+  .successPopup > div:last-child > div {
+    padding: 0.625rem 1.125rem !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Landscape Mode Adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .container {
+    padding: 1rem;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+
+  .mainTitle {
+    font-size: 2.5rem;
+  }
+
+  .questionCard {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .textarea {
+    min-height: 80px;
+  }
 }
