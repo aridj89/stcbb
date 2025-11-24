@@ -196,6 +196,98 @@
   box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
 }
 
+.input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  background-color: rgba(20, 0, 0, 0.6);
+  color: white;
+  font-size: 1.1rem;
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  outline: none;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus {
+  border-color: #ff0000;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: rgba(20, 0, 0, 0.5);
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  border-radius: 0.75rem;
+  color: #d1d5db;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.checkboxLabel:hover {
+  background-color: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.5);
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #ff0000;
+}
+
+.checkboxLabel input[type="checkbox"]:checked {
+  transform: scale(1.1);
+}
+
+.radioGroup {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: rgba(20, 0, 0, 0.5);
+  border: 2px solid rgba(255, 0, 0, 0.3);
+  border-radius: 0.75rem;
+  color: #d1d5db;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.radioLabel:hover {
+  background-color: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.5);
+}
+
+.radioLabel input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #ff0000;
+}
+
 .backBtn {
   background: rgba(139, 0, 0, 0.3);
   color: #ff6b6b;
@@ -334,5 +426,27 @@
   50% {
     opacity: 0.5;
   }
-  
+}
+
+/* RESPONSIVE - FICHIER 1 */
+@media (max-width: 1024px) {
+  .mainTitle { font-size: 3rem; }
+  .subtitle { font-size: 1.5rem; }
+  .teamsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .mainTitle { font-size: 2rem; }
+  .subtitle { font-size: 1.125rem; }
+  .teamsGrid { grid-template-columns: 1fr; }
+  .questionTeamName { font-size: 1.125rem; }
+  .questionText { font-size: 1rem; }
+  .radioGroup { flex-direction: column; }
+  .radioLabel { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .mainTitle { font-size: 1.75rem; }
+  .questionCard { padding: 1rem; }
+  .submitBtn { font-size: 1rem; }
 }

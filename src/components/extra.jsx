@@ -8,102 +8,201 @@ export default function ExtraPage({ userName }) {
   const [answers, setAnswers] = useState({});
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
+  // Questions générales
+  const generalQuestions = [
+    {
+      id: 'exp_clubs',
+      type: 'radio',
+      question: 'Do you have previous experience in clubs or organizations?',
+      options: ['Yes', 'No']
+    },
+    {
+      id: 'exp_details',
+      type: 'text',
+      question: 'If yes, please specify:',
+      conditional: 'exp_clubs',
+      conditionalValue: 'Yes'
+    },
+    {
+      id: 'skills',
+      type: 'checkbox',
+      question: 'What are your strongest skills? (You can choose more than one)',
+      options: [
+        'Programming / Tech',
+        'Electronics',
+        'Mechanics',
+        'Design / Video Editing',
+        'Communication / Languages',
+        'Management / Organization',
+        'Artistic creation',
+        'Volunteering / Social work'
+      ]
+    },
+    {
+      id: 'skills_other',
+      type: 'text',
+      question: 'Other skills:',
+      placeholder: 'Specify other skills...'
+    }
+  ];
+
+  // Questions conditionnelles pour Communication / Languages
+  const languageQuestions = [
+    {
+      id: 'languages',
+      type: 'checkbox',
+      question: 'Languages spoken:',
+      options: ['English', 'French', 'Arabic', 'Spanish', 'German']
+    },
+    {
+      id: 'languages_other',
+      type: 'text',
+      question: 'Other languages:',
+      placeholder: 'Specify other languages...'
+    },
+    {
+      id: 'comm_focus',
+      type: 'checkbox',
+      question: 'Communication focus:',
+      options: [
+        'Writing / Content creation',
+        'Translation',
+        'Public speaking',
+        'Social media management'
+      ]
+    }
+  ];
+
+  // Questions conditionnelles pour Design / Video Editing
+  const designQuestions = [
+    {
+      id: 'design_software',
+      type: 'checkbox',
+      question: 'Software:',
+      options: [
+        'Adobe Photoshop',
+        'Adobe Illustrator',
+        'Adobe Premiere Pro',
+        'After Effects',
+        'Canva',
+        'CapCut',
+        'Figma',
+        'DaVinci Resolve'
+      ]
+    },
+    {
+      id: 'design_software_other',
+      type: 'text',
+      question: 'Other software:',
+      placeholder: 'Specify other software...'
+    }
+  ];
+
+  // Questions conditionnelles pour Mechanics
+  const mechanicsQuestions = [
+    {
+      id: 'mech_specialties',
+      type: 'checkbox',
+      question: 'Specialties:',
+      options: [
+        'SolidWorks',
+        'Fusion 360',
+        'AutoCAD',
+        '3D printing',
+        'Mechanical assembly',
+        'CNC / Manufacturing'
+      ]
+    },
+    {
+      id: 'mech_specialties_other',
+      type: 'text',
+      question: 'Other specialties:',
+      placeholder: 'Specify other specialties...'
+    }
+  ];
+
+  // Questions conditionnelles pour Programming / Tech
+  const programmingQuestions = [
+    {
+      id: 'prog_languages',
+      type: 'checkbox',
+      question: 'Languages & Tools:',
+      options: [
+        'Python',
+        'C / C++',
+        'Java',
+        'JavaScript',
+        'HTML / CSS',
+        'PHP',
+        'SQL / Database',
+        'MATLAB',
+        'Arduino / ESP'
+      ]
+    },
+    {
+      id: 'prog_languages_other',
+      type: 'text',
+      question: 'Other languages/tools:',
+      placeholder: 'Specify other languages or tools...'
+    }
+  ];
+
   const teams = [
     { 
       id: 'code', 
       name: 'Code Unit', 
       icon: Code,
       logo: '/logos/code-logo.png',
-      desc: 'Web & Mobile Development',
-      questions: [
-        { id: 'code1', q: 'What programming languages do you know?' },
-        { id: 'code2', q: 'Have you built any projects before? Describe them.' },
-        { id: 'code3', q: 'Why do you want to join the Code Unit?' }
-      ]
+      desc: 'Web & Mobile Development'
     },
     { 
       id: 'electro', 
       name: 'Electro Unit', 
       icon: Zap,
       logo: '/logos/electro-logo.png',
-      desc: 'Electronics & Circuits',
-      questions: [
-        { id: 'electro1', q: 'What electronics projects have you worked on?' },
-        { id: 'electro2', q: 'What tools and components are you familiar with?' },
-        { id: 'electro3', q: 'Why are you interested in the Electro Unit?' }
-      ]
+      desc: 'Electronics & Circuits'
     },
     { 
       id: 'mecha', 
       name: 'Mecha Unit', 
       icon: Wrench,
       logo: '/logos/mecha-logo.png',
-      desc: 'Mechanical Engineering',
-      questions: [
-        { id: 'mecha1', q: 'Describe your mechanical engineering experience' },
-        { id: 'mecha2', q: 'What CAD software or tools do you use?' },
-        { id: 'mecha3', q: 'Why do you want to join the Mecha Unit?' }
-      ]
+      desc: 'Mechanical Engineering'
     },
     { 
       id: 'art', 
       name: 'Art Unit', 
       icon: Palette,
       logo: '/logos/art-logo.png',
-      desc: 'Design & Graphics',
-      questions: [
-        { id: 'art1', q: 'What design tools do you use? (Figma, Photoshop, etc.)' },
-        { id: 'art2', q: 'Share examples of your work or your design style' },
-        { id: 'art3', q: 'Why are you passionate about design?' }
-      ]
+      desc: 'Design & Graphics'
     },
     { 
       id: 'media', 
       name: 'Media Unit', 
       icon: Camera,
       logo: '/logos/media-logo.png',
-      desc: 'Photography & Video',
-      questions: [
-        { id: 'media1', q: 'What equipment and software do you use for media?' },
-        { id: 'media2', q: 'Share examples of your photography or video work' },
-        { id: 'media3', q: 'Why do you want to join the Media Unit?' }
-      ]
+      desc: 'Photography & Video'
     },
     { 
       id: 'care', 
       name: 'Care Unit', 
       icon: Heart,
       logo: '/logos/care-logo.png',
-      desc: 'Community & Support',
-      questions: [
-        { id: 'care1', q: 'How do you support and help others in a team?' },
-        { id: 'care2', q: 'Describe your people skills and empathy' },
-        { id: 'care3', q: 'Why do you want to join the Care Unit?' }
-      ]
+      desc: 'Community & Support'
     },
     { 
       id: 'skills', 
       name: 'Skills Unit', 
       icon: Award,
       logo: '/logos/skills-logo.png',
-      desc: 'Training & Workshops',
-      questions: [
-        { id: 'skills1', q: 'What skills do you want to teach or share?' },
-        { id: 'skills2', q: 'Have you organized or led workshops before?' },
-        { id: 'skills3', q: 'Why are you interested in the Skills Unit?' }
-      ]
+      desc: 'Training & Workshops'
     },
     { 
       id: 'lingua', 
       name: 'Lingua Unit', 
       icon: Globe,
       logo: '/logos/lingua-logo.png',
-      desc: 'Languages & Communication',
-      questions: [
-        { id: 'lingua1', q: 'What languages do you speak fluently?' },
-        { id: 'lingua2', q: 'How do you use language skills to connect people?' },
-        { id: 'lingua3', q: 'Why do you want to join the Lingua Unit?' }
-      ]
+      desc: 'Languages & Communication'
     }
   ];
 
@@ -127,23 +226,105 @@ export default function ExtraPage({ userName }) {
     setShowQuestions(false);
   };
 
-  const handleAnswerChange = (questionId, value) => {
-    setAnswers({ ...answers, [questionId]: value });
+  const handleAnswerChange = (questionId, value, isCheckbox = false) => {
+    if (isCheckbox) {
+      const currentValues = answers[questionId] || [];
+      if (currentValues.includes(value)) {
+        setAnswers({ ...answers, [questionId]: currentValues.filter(v => v !== value) });
+      } else {
+        setAnswers({ ...answers, [questionId]: [...currentValues, value] });
+      }
+    } else {
+      setAnswers({ ...answers, [questionId]: value });
+    }
   };
 
   const handleSubmitAnswers = () => {
-    const allQuestions = selectedTeams.flatMap(teamId => {
-      const team = teams.find(t => t.id === teamId);
-      return team.questions;
+    const requiredFields = ['exp_clubs', 'skills'];
+    const allFilled = requiredFields.every(field => {
+      const answer = answers[field];
+      return answer && (Array.isArray(answer) ? answer.length > 0 : answer.trim() !== '');
     });
     
-    const allAnswered = allQuestions.every(q => answers[q.id]?.trim());
-    
-    if (allAnswered) {
+    if (allFilled) {
       setShowSuccessPopup(true);
     } else {
-      alert('⚠️ Please answer all questions!');
+      alert('⚠️ Please answer all required questions!');
     }
+  };
+
+  const renderQuestion = (q, index) => {
+    // Check conditional display
+    if (q.conditional) {
+      const condAnswer = answers[q.conditional];
+      if (condAnswer !== q.conditionalValue) {
+        return null;
+      }
+    }
+
+    return (
+      <div key={q.id} className={styles.questionCard} style={{animationDelay: `${index * 0.1}s`}}>
+        <p className={styles.questionText}>{q.question}</p>
+        
+        {q.type === 'text' && (
+          <input
+            type="text"
+            value={answers[q.id] || ''}
+            onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+            className={styles.input}
+            placeholder={q.placeholder || 'Type your answer here...'}
+          />
+        )}
+
+        {q.type === 'radio' && (
+          <div className={styles.radioGroup}>
+            {q.options.map(option => (
+              <label key={option} className={styles.radioLabel}>
+                <input
+                  type="radio"
+                  name={q.id}
+                  value={option}
+                  checked={answers[q.id] === option}
+                  onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        )}
+
+        {q.type === 'checkbox' && (
+          <div className={styles.checkboxGroup}>
+            {q.options.map(option => (
+              <label key={option} className={styles.checkboxLabel}>
+                <input
+                  type="checkbox"
+                  checked={(answers[q.id] || []).includes(option)}
+                  onChange={() => handleAnswerChange(q.id, option, true)}
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const shouldShowLanguageQuestions = () => {
+    return (answers['skills'] || []).includes('Communication / Languages');
+  };
+
+  const shouldShowDesignQuestions = () => {
+    return (answers['skills'] || []).includes('Design / Video Editing');
+  };
+
+  const shouldShowMechanicsQuestions = () => {
+    return (answers['skills'] || []).includes('Mechanics');
+  };
+
+  const shouldShowProgrammingQuestions = () => {
+    return (answers['skills'] || []).includes('Programming / Tech');
   };
 
   return (
@@ -173,7 +354,7 @@ export default function ExtraPage({ userName }) {
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 9999,
-          pointerEvents: 'none'
+          backgroundColor: 'rgba(0, 0, 0, 0.8)'
         }}>
           <div style={{
             textAlign: 'center',
@@ -182,13 +363,10 @@ export default function ExtraPage({ userName }) {
             borderRadius: '2rem',
             border: '3px solid #ff0000',
             boxShadow: '0 0 60px rgba(255, 0, 0, 0.8)',
-            maxWidth: '600px',
-            pointerEvents: 'auto',
-            animation: 'floatAndPulse 3s ease-in-out infinite'
+            maxWidth: '600px'
           }}>
             <div style={{marginBottom: '2rem'}}>
               <Sparkles size={80} color="#ff0000" style={{
-                animation: 'continuousSpin 2s linear infinite',
                 filter: 'drop-shadow(0 0 30px rgba(255, 0, 0, 0.8))'
               }} />
             </div>
@@ -198,8 +376,7 @@ export default function ExtraPage({ userName }) {
               fontWeight: 900,
               color: '#ff0000',
               marginBottom: '2rem',
-              textShadow: '0 0 40px rgba(255, 0, 0, 0.6)',
-              animation: 'bounce 1s infinite'
+              textShadow: '0 0 40px rgba(255, 0, 0, 0.6)'
             }}>
               {userName}
             </h2>
@@ -348,54 +525,151 @@ export default function ExtraPage({ userName }) {
 
           <div className={styles.header}>
             <h1 className={styles.mainTitle}>Answer Questions</h1>
-            <p className={styles.subtitle}>For your <span className={styles.teamName}>3 selected teams</span></p>
+            <p className={styles.subtitle}>Complete your <span className={styles.teamName}>application</span></p>
           </div>
 
-          {selectedTeams.map((teamId) => {
-            const team = teams.find(t => t.id === teamId);
-            const Icon = team.icon;
-            
-            return (
-              <div key={teamId} style={{marginBottom: '3rem'}}>
-                <div style={{
-                  textAlign: 'center',
-                  marginBottom: '2rem',
-                  padding: '1.5rem',
-                  backgroundColor: 'rgba(255, 0, 0, 0.1)',
-                  borderRadius: '1rem',
-                  border: '2px solid rgba(255, 0, 0, 0.3)'
-                }}>
-                  <Icon size={48} color="#ff0000" style={{marginBottom: '1rem'}} />
-                  <h2 style={{
-                    fontSize: '2.5rem',
-                    fontWeight: 900,
-                    color: '#ff0000',
-                    textShadow: '0 0 20px rgba(255, 0, 0, 0.5)'
-                  }}>
-                    {team.name}
-                  </h2>
-                </div>
+          {/* Section 1: General Questions */}
+          <div style={{marginBottom: '3rem'}}>
+            <div style={{
+              textAlign: 'center',
+              marginBottom: '2rem',
+              padding: '1.5rem',
+              backgroundColor: 'rgba(255, 0, 0, 0.1)',
+              borderRadius: '1rem',
+              border: '2px solid rgba(255, 0, 0, 0.3)'
+            }}>
+              <h2 style={{
+                fontSize: '2.5rem',
+                fontWeight: 900,
+                color: '#ff0000',
+                textShadow: '0 0 20px rgba(255, 0, 0, 0.5)'
+              }}>
+                Section 1 — General Experience
+              </h2>
+            </div>
+            {generalQuestions.map((q, i) => renderQuestion(q, i))}
+          </div>
 
-                {team.questions.map((question, index) => (
-                  <div key={question.id} className={styles.questionCard} style={{animationDelay: `${index * 0.1}s`}}>
-                    <div className={styles.questionHeader}>
-                      <div className={styles.iconBox}>
-                        <Icon size={28} color="#ff0000" />
-                      </div>
-                      <span className={styles.questionTeamName}>Question {index + 1}</span>
-                    </div>
-                    <p className={styles.questionText}>{question.q}</p>
-                    <textarea
-                      value={answers[question.id] || ''}
-                      onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-                      className={styles.textarea}
-                      placeholder="Type your answer here..."
-                    />
-                  </div>
-                ))}
+          {/* Section 2: Skills */}
+          <div style={{marginBottom: '3rem'}}>
+            <div style={{
+              textAlign: 'center',
+              marginBottom: '2rem',
+              padding: '1.5rem',
+              backgroundColor: 'rgba(255, 0, 0, 0.1)',
+              borderRadius: '1rem',
+              border: '2px solid rgba(255, 0, 0, 0.3)'
+            }}>
+              <h2 style={{
+                fontSize: '2.5rem',
+                fontWeight: 900,
+                color: '#ff0000',
+                textShadow: '0 0 20px rgba(255, 0, 0, 0.5)'
+              }}>
+                Section 2 — Skills & Abilities
+              </h2>
+            </div>
+          </div>
+
+          {/* Conditional: Communication / Languages */}
+          {shouldShowLanguageQuestions() && (
+            <div style={{marginBottom: '3rem'}}>
+              <div style={{
+                textAlign: 'center',
+                marginBottom: '2rem',
+                padding: '1.5rem',
+                backgroundColor: 'rgba(255, 0, 0, 0.15)',
+                borderRadius: '1rem',
+                border: '2px solid rgba(255, 0, 0, 0.4)'
+              }}>
+                <Globe size={40} color="#ff0000" style={{marginBottom: '0.5rem'}} />
+                <h3 style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#ff0000',
+                  textShadow: '0 0 15px rgba(255, 0, 0, 0.4)'
+                }}>
+                  Communication / Languages Details
+                </h3>
               </div>
-            );
-          })}
+              {languageQuestions.map((q, i) => renderQuestion(q, i))}
+            </div>
+          )}
+
+          {/* Conditional: Design / Video Editing */}
+          {shouldShowDesignQuestions() && (
+            <div style={{marginBottom: '3rem'}}>
+              <div style={{
+                textAlign: 'center',
+                marginBottom: '2rem',
+                padding: '1.5rem',
+                backgroundColor: 'rgba(255, 0, 0, 0.15)',
+                borderRadius: '1rem',
+                border: '2px solid rgba(255, 0, 0, 0.4)'
+              }}>
+                <Palette size={40} color="#ff0000" style={{marginBottom: '0.5rem'}} />
+                <h3 style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#ff0000',
+                  textShadow: '0 0 15px rgba(255, 0, 0, 0.4)'
+                }}>
+                  Design / Video Editing Details
+                </h3>
+              </div>
+              {designQuestions.map((q, i) => renderQuestion(q, i))}
+            </div>
+          )}
+
+          {/* Conditional: Mechanics */}
+          {shouldShowMechanicsQuestions() && (
+            <div style={{marginBottom: '3rem'}}>
+              <div style={{
+                textAlign: 'center',
+                marginBottom: '2rem',
+                padding: '1.5rem',
+                backgroundColor: 'rgba(255, 0, 0, 0.15)',
+                borderRadius: '1rem',
+                border: '2px solid rgba(255, 0, 0, 0.4)'
+              }}>
+                <Wrench size={40} color="#ff0000" style={{marginBottom: '0.5rem'}} />
+                <h3 style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#ff0000',
+                  textShadow: '0 0 15px rgba(255, 0, 0, 0.4)'
+                }}>
+                  Mechanics Details
+                </h3>
+              </div>
+              {mechanicsQuestions.map((q, i) => renderQuestion(q, i))}
+            </div>
+          )}
+
+          {/* Conditional: Programming / Tech */}
+          {shouldShowProgrammingQuestions() && (
+            <div style={{marginBottom: '3rem'}}>
+              <div style={{
+                textAlign: 'center',
+                marginBottom: '2rem',
+                padding: '1.5rem',
+                backgroundColor: 'rgba(255, 0, 0, 0.15)',
+                borderRadius: '1rem',
+                border: '2px solid rgba(255, 0, 0, 0.4)'
+              }}>
+                <Code size={40} color="#ff0000" style={{marginBottom: '0.5rem'}} />
+                <h3 style={{
+                  fontSize: '2rem',
+                  fontWeight: 900,
+                  color: '#ff0000',
+                  textShadow: '0 0 15px rgba(255, 0, 0, 0.4)'
+                }}>
+                  Programming / Tech Details
+                </h3>
+              </div>
+              {programmingQuestions.map((q, i) => renderQuestion(q, i))}
+            </div>
+          )}
 
           <button onClick={handleSubmitAnswers} className={styles.submitBtn}>
             <span className={styles.btnContent}>

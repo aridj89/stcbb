@@ -550,3 +550,38 @@
     font-size: 3rem;
   }
 }
+
+/* RESPONSIVE - FICHIER 3 */
+@media (max-width: 1200px) {
+  .content { grid-template-columns: 1fr; }
+  .rightSide { order: -1; }
+  .welcomeFrame { position: relative; top: 0; max-width: 600px; margin: 0 auto; }
+  .teamsCircle { width: 450px; height: 450px; }
+  .teamBalloon { width: 120px; height: 120px; }
+}
+
+@media (max-width: 768px) {
+  .mainTitle { font-size: 2.25rem; }
+  .subtitle { font-size: 1.25rem; }
+  .teamsCircle { width: 320px; height: 320px; }
+  .teamBalloon { 
+    width: 90px; 
+    height: 90px;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-140px) rotate(calc(-1 * var(--angle)));
+  }
+  .teamIcon { width: 45px; height: 45px; }
+  .ctaButton { padding: 1rem 1.75rem; font-size: 1.125rem; }
+  .welcomeFrame { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .mainTitle { font-size: 1.875rem; }
+  .teamsCircle { width: 280px; height: 280px; }
+  .teamBalloon { 
+    width: 80px; 
+    height: 80px;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-120px) rotate(calc(-1 * var(--angle)));
+  }
+  .teamIcon { width: 40px; height: 40px; }
+  .welcomeFrame { padding: 1.5rem 1.25rem; }
+}

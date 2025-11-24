@@ -425,3 +425,18 @@
 .slideDown {
   animation: slideDown 1s ease-out;
 }
+
+/* RESPONSIVE - FICHIER 2 */
+@media (max-width: 768px) {
+  .welcomeName { font-size: 2.5rem; }
+  .welcomeMessage { font-size: 1.75rem; }
+  .formCard { padding: 1.5rem; }
+  .label { font-size: 1.125rem; }
+}
+
+@media (max-width: 480px) {
+  .welcomeName { font-size: 2rem; }
+  .welcomeMessage { font-size: 1.5rem; }
+  .formCard { padding: 1.25rem; }
+  .label { font-size: 1rem; }
+}
