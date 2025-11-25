@@ -1,25 +1,34 @@
+/* Performance-Optimized CSS */
+
 /* Container */
 .container {
   min-height: 100vh;
   background: linear-gradient(to bottom, #000000, #1a0000, #000000);
   position: relative;
   overflow-x: hidden;
+  overflow-y: auto;
   padding: 2rem;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Animated Background */
+/* Animated Background - Optimized */
 .background {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
+  contain: layout style paint;
 }
 
 .floatingCircle {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, #ff0000, transparent);
-  opacity: 0.1;
-  animation: floatRandom 15s infinite ease-in-out;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.3), transparent);
+  opacity: 0.15;
+  animation: floatSimple 25s infinite ease-in-out;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 /* Content Layout */
@@ -39,7 +48,7 @@
   display: flex;
   flex-direction: column;
   gap: 3rem;
-  animation: slideInLeft 1s ease-out;
+  animation: slideInLeft 0.8s ease-out;
 }
 
 /* Header */
@@ -54,13 +63,13 @@
   justify-content: center;
   gap: 1.5rem;
   margin-bottom: 1rem;
-  animation: fadeInDown 1s ease-out;
+  animation: fadeInDown 0.8s ease-out;
 }
 
 .sparkleIcon {
   color: #ff0000;
-  animation: pulse 2s infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+  animation: pulseSimple 3s infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.4));
 }
 
 .mainTitle {
@@ -71,7 +80,7 @@
   background-clip: text;
   color: transparent;
   letter-spacing: 0.1em;
-  text-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
 }
 
 .subtitle {
@@ -79,8 +88,8 @@
   color: #ff6b6b;
   font-weight: 600;
   margin-bottom: 1.5rem;
-  animation: fadeInDown 1s ease-out 0.2s backwards;
-  text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+  animation: fadeInDown 0.8s ease-out 0.1s backwards;
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
 }
 
 .description {
@@ -89,7 +98,7 @@
   max-width: 800px;
   margin: 0 auto;
   line-height: 1.8;
-  animation: fadeInDown 1s ease-out 0.4s backwards;
+  animation: fadeInDown 0.8s ease-out 0.2s backwards;
 }
 
 /* Teams Section */
@@ -99,7 +108,7 @@
   justify-content: center;
   min-height: 500px;
   margin-bottom: 3rem;
-  animation: fadeIn 1s ease-out 0.6s backwards;
+  animation: fadeIn 0.8s ease-out 0.3s backwards;
 }
 
 .teamsCircle {
@@ -110,14 +119,13 @@
 
 .teamBalloon {
   position: absolute;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.08);
   border: 3px solid;
   border-radius: 50%;
   padding: 1.2rem;
   text-align: center;
-  transition: all 0.3s;
-  animation: balloonFloat 1s ease-out var(--delay) backwards;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+  animation: balloonFloat 0.8s ease-out var(--delay) backwards;
   width: 140px;
   height: 140px;
   display: flex;
@@ -133,6 +141,8 @@
     rotate(calc(-1 * var(--angle)));
   transform-origin: center;
   cursor: pointer;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .teamBalloon:hover {
@@ -141,13 +151,13 @@
     rotate(var(--angle)) 
     translateY(-240px) 
     rotate(calc(-1 * var(--angle))) 
-    scale(1.2);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    scale(1.15);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
   z-index: 10;
 }
 
 .teamBalloonClicked {
-  animation: spinAndGrow 0.6s ease-out forwards !important;
+  animation: spinAndGrow 0.5s ease-out forwards !important;
   transition: none !important;
 }
 
@@ -160,12 +170,12 @@
   justify-content: center;
   margin-bottom: 0.5rem;
   border: 2px solid;
-  transition: transform 0.3s;
+  transition: transform 0.25s ease;
   overflow: hidden;
 }
 
 .teamBalloon:hover .teamIcon {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .logoPlaceholder {
@@ -196,16 +206,17 @@
   border: none;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   margin: 0 auto;
   display: block;
-  box-shadow: 0 25px 50px -12px rgba(255, 0, 0, 0.5);
-  animation: fadeIn 1s ease-out 0.8s backwards;
+  box-shadow: 0 20px 40px -12px rgba(255, 0, 0, 0.4);
+  animation: fadeIn 0.8s ease-out 0.4s backwards;
+  will-change: transform;
 }
 
 .ctaButton:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 60px rgba(255, 0, 0, 0.8);
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
 }
 
 .btnContent {
@@ -218,11 +229,11 @@
 }
 
 .btnIcon {
-  transition: transform 0.5s;
+  transition: transform 0.4s ease;
 }
 
 .ctaButton:hover .btnIcon {
-  transform: translateX(10px);
+  transform: translateX(8px);
 }
 
 .btnHoverEffect {
@@ -230,7 +241,7 @@
   inset: 0;
   background: linear-gradient(to right, #8b0000, #ff0000, #8b0000);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.25s ease;
 }
 
 .ctaButton:hover .btnHoverEffect {
@@ -242,21 +253,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: slideInRight 1s ease-out;
+  animation: slideInRight 0.8s ease-out;
 }
 
 .welcomeFrame {
-  background: rgba(20, 0, 0, 0.8);
-  backdrop-filter: blur(24px);
-  border: 4px solid rgba(255, 0, 0, 0.3);
+  background: rgba(20, 0, 0, 0.92);
+  border: 3px solid rgba(255, 0, 0, 0.3);
   border-radius: 3rem;
   padding: 3.5rem 3rem;
-  box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3);
+  box-shadow: 0 25px 50px rgba(255, 0, 0, 0.25);
   position: sticky;
   top: 2rem;
-  animation: frameGlow 3s ease-in-out infinite;
   max-height: 90vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 0, 0, 0.5) rgba(0, 0, 0, 0.3);
+}
+
+.welcomeFrame::-webkit-scrollbar {
+  width: 8px;
+}
+
+.welcomeFrame::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.welcomeFrame::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 0, 0.5);
+  border-radius: 10px;
+}
+
+.welcomeFrame::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 0, 0.7);
 }
 
 .frameContent {
@@ -266,8 +296,8 @@
 .frameSparke {
   color: #ff0000;
   margin-bottom: 2rem;
-  animation: spin 4s linear infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5));
+  animation: spinSlow 6s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.4));
 }
 
 .frameTitle {
@@ -306,16 +336,16 @@
 
 .frameStar {
   color: #ff0000;
-  animation: twinkle 1.5s infinite;
-  filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+  animation: twinkleSimple 2s infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.4));
 }
 
 .frameStar:nth-child(2) {
-  animation-delay: 0.3s;
+  animation-delay: 0.4s;
 }
 
 .frameStar:nth-child(3) {
-  animation-delay: 0.6s;
+  animation-delay: 0.8s;
 }
 
 .frameDescription {
@@ -333,7 +363,7 @@
   font-style: italic;
   text-align: center;
   margin-top: 1rem;
-  text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
 }
 
 .frameSubtitle {
@@ -385,7 +415,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   padding: 1rem;
   border-radius: 1rem;
   margin-bottom: 1.5rem;
@@ -405,40 +435,37 @@
   border-radius: 1rem;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: background 0.25s ease, transform 0.25s ease;
   width: 100%;
   font-size: 1rem;
 }
 
 .backButton:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.03);
 }
 
-/* Animations */
-@keyframes floatRandom {
+/* Optimized Animations - Using transform and opacity only */
+@keyframes floatSimple {
   0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate(0, 0) translateZ(0);
   }
-  25% {
-    transform: translate(50px, -50px) rotate(90deg);
+  33% {
+    transform: translate(25px, -25px) translateZ(0);
   }
-  50% {
-    transform: translate(-50px, 50px) rotate(180deg);
-  }
-  75% {
-    transform: translate(50px, 50px) rotate(270deg);
+  66% {
+    transform: translate(-25px, 25px) translateZ(0);
   }
 }
 
 @keyframes fadeInDown {
   from {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-30px) translateZ(0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateZ(0);
   }
 }
 
@@ -454,71 +481,74 @@
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-100px);
+    transform: translateX(-80px) translateZ(0);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) translateZ(0);
   }
 }
 
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(100px);
+    transform: translateX(80px) translateZ(0);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) translateZ(0);
   }
 }
 
 @keyframes balloonFloat {
   from {
     opacity: 0;
-    transform: translateY(50px);
+    transform: translateY(40px) translateZ(0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateZ(0);
   }
 }
 
-@keyframes pulse {
+@keyframes pulseSimple {
   0%, 100% {
     opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg) translateZ(0);
+  }
+  to {
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+
+@keyframes twinkleSimple {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
   }
   50% {
     opacity: 0.5;
+    transform: scale(0.85) translateZ(0);
   }
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes twinkle {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+@keyframes spinAndGrow {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-220px) rotate(calc(-1 * var(--angle))) scale(1) translateZ(0);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(0.8);
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-220px) rotate(calc(-1 * var(--angle)) + 180deg) scale(1.3) translateZ(0);
   }
-}
-
-@keyframes frameGlow {
-  0%, 100% {
-    box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3), 0 0 40px rgba(255, 0, 0, 0.3);
-  }
-  50% {
-    box-shadow: 0 30px 60px rgba(255, 0, 0, 0.3), 0 0 60px rgba(255, 0, 0, 0.6);
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-220px) rotate(calc(-1 * var(--angle)) + 360deg) scale(1) translateZ(0);
   }
 }
 
@@ -529,59 +559,137 @@
   }
   
   .rightSide {
-    margin-top: 3rem;
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 2rem;
   }
   
-  .teamsGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .welcomeFrame {
+    position: relative;
+    top: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .teamsCircle {
+    width: 450px;
+    height: 450px;
+  }
+  
+  .teamBalloon {
+    width: 120px;
+    height: 120px;
   }
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
   .mainTitle {
-    font-size: 3rem;
+    font-size: 2.5rem;
   }
   
-  .teamsGrid {
-    grid-template-columns: 1fr;
+  .subtitle {
+    font-size: 1.25rem;
   }
   
-  .frameClubName {
-    font-size: 3rem;
+  .teamsCircle {
+    width: 320px;
+    height: 320px;
   }
-}
-
-/* RESPONSIVE - FICHIER 3 */
-@media (max-width: 1200px) {
-  .content { grid-template-columns: 1fr; }
-  .rightSide { order: -1; }
-  .welcomeFrame { position: relative; top: 0; max-width: 600px; margin: 0 auto; }
-  .teamsCircle { width: 450px; height: 450px; }
-  .teamBalloon { width: 120px; height: 120px; }
-}
-
-@media (max-width: 768px) {
-  .mainTitle { font-size: 2.25rem; }
-  .subtitle { font-size: 1.25rem; }
-  .teamsCircle { width: 320px; height: 320px; }
-  .teamBalloon { 
-    width: 90px; 
+  
+  .teamBalloon {
+    width: 90px;
     height: 90px;
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-140px) rotate(calc(-1 * var(--angle)));
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-140px) 
+      rotate(calc(-1 * var(--angle)));
   }
-  .teamIcon { width: 45px; height: 45px; }
-  .ctaButton { padding: 1rem 1.75rem; font-size: 1.125rem; }
-  .welcomeFrame { padding: 2rem 1.5rem; }
+  
+  .teamBalloon:hover {
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-150px) 
+      rotate(calc(-1 * var(--angle))) 
+      scale(1.12);
+  }
+  
+  .teamIcon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .ctaButton {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+  }
+  
+  .welcomeFrame {
+    padding: 2rem 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .mainTitle { font-size: 1.875rem; }
-  .teamsCircle { width: 280px; height: 280px; }
-  .teamBalloon { 
-    width: 80px; 
-    height: 80px;
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-120px) rotate(calc(-1 * var(--angle)));
+  .mainTitle {
+    font-size: 2rem;
   }
-  .teamIcon { width: 40px; height: 40px; }
-  .welcomeFrame { padding: 1.5rem 1.25rem; }
+  
+  .teamsCircle {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .teamBalloon {
+    width: 75px;
+    height: 75px;
+    padding: 0.8rem;
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-120px) 
+      rotate(calc(-1 * var(--angle)));
+  }
+  
+  .teamBalloon:hover {
+    transform: 
+      translate(-50%, -50%) 
+      rotate(var(--angle)) 
+      translateY(-130px) 
+      rotate(calc(-1 * var(--angle))) 
+      scale(1.1);
+  }
+  
+  .teamIcon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .teamName {
+    font-size: 0.7rem;
+  }
+  
+  .welcomeFrame {
+    padding: 1.5rem 1rem;
+  }
+  
+  .ctaButton {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
